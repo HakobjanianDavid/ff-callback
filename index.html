@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Возврат в приложение</title>
+<style>body { font: 1.1rem/1.4 system-ui; padding: 2rem 1rem; text-align: center }</style>
+</head>
+<body>
+<p>Возвращаемся в «Семейные финансы»…</p>
+<p><a id="open" href="familyfinance://eb-callback">Открыть приложение</a></p>
+<script>
+  // Enable Banking требует https-адрес. Страница передаёт ?code=…&state=… приложению и больше никуда их не отправляет.
+  const app = 'familyfinance://eb-callback' + location.search;
+  document.getElementById('open').href = app;   // если переход не сработал сам
+  location.replace(app);
+</script>
+</body></html>
